@@ -1,0 +1,19 @@
+# Бинарники
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+go-journey
+
+# Тестовые артефакты
+*.test
+*.out
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
