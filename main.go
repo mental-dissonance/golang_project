@@ -4,32 +4,24 @@ import (
 	"fmt"
 )
 
-func divide(a, b float64) (float64, error) {
-
-	if b == 0 {
-		return 0, fmt.Errorf("деление на ноль")
-	}
-
-	return a / b, nil
-}
-
 func main() {
+	words := []string{"apple", "banana", "apple", "orange", "banana", "apple"}
 
-	defer fmt.Println("Калькулятор завершил работу")
+	count := make(map[string]int)
 
-	result, err := divide(10, 2)
+	for _, i := range words {
+        count[i]++
 
-	if err != nil {
-		fmt.Println("Ошибка: ", err)
-	} else {
-		fmt.Println("Результат: ", result)
+		// count, exist := count[i]
+
+		// if !exist {
+		// 	count[i] = 1
+		// } else {
+		// 	count[i]++
+		// }
 	}
 
-	result, err = divide(5, 0)
-
-	if err != nil {
-		fmt.Println("Ошибка: ", err)
-	} else {
-		fmt.Println("Результат: ", result)
+	for word, total := range count {
+		fmt.Printf("%s: %d\n", word, total)
 	}
 }
