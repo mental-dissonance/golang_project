@@ -4,18 +4,32 @@ import (
 	"fmt"
 )
 
+func divide(a, b float64) (float64, error) {
+
+	if b == 0 {
+		return 0, fmt.Errorf("деление на ноль")
+	}
+
+	return a / b, nil
+}
+
 func main() {
 
-	for i := 1; i <= 20; i++ {
+	defer fmt.Println("Калькулятор завершил работу")
 
-		if i%5 == 0 && i%3 == 0 {
-			fmt.Println("FizzBuzz")
-		} else if i%5 == 0 {
-			fmt.Println("Buzz")
-		} else if i%3 == 0 {
-			fmt.Println("Fizz")
-		} else {
-			fmt.Println(i)
-		}
+	result, err := divide(10, 2)
+
+	if err != nil {
+		fmt.Println("Ошибка: ", err)
+	} else {
+		fmt.Println("Результат: ", result)
+	}
+
+	result, err = divide(5, 0)
+
+	if err != nil {
+		fmt.Println("Ошибка: ", err)
+	} else {
+		fmt.Println("Результат: ", result)
 	}
 }
