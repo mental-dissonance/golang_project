@@ -5,14 +5,17 @@ import (
 )
 
 func main() {
-	var buyer = "Артем"        // Покупатель
-	var price float64 = 120.50 // Цена
-	var quant int = 5          // Количество
 
-	var summa float64 = price * float64(quant)
+	for i := 1; i <= 20; i++ {
 
-	fmt.Printf("Покупатель: %s\n", buyer)
-	fmt.Printf("Цена за 1 шт: %.2f\n", price)
-	fmt.Printf("Количество: %d\n", quant)
-	fmt.Printf("Итого к оплате: %.2f\n", summa)
+		if i%5 == 0 && i%3 == 0 {
+			fmt.Println("FizzBuzz")
+		} else if i%5 == 0 {
+			fmt.Println("Buzz")
+		} else if i%3 == 0 {
+			fmt.Println("Fizz")
+		} else {
+			fmt.Println(i)
+		}
+	}
 }
