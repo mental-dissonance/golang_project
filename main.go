@@ -2,14 +2,17 @@ package main
 
 import (
 	"fmt"
-	"runtime"
 )
 
 func main() {
-	name := "Artem" // Name
-	version := runtime.Version()
+	var buyer = "Артем"        // Покупатель
+	var price float64 = 120.50 // Цена
+	var quant int = 5          // Количество
 
-	fmt.Printf("Привет, %s!\n", name)
-	fmt.Printf("Ты запускаешь Go версии: %s\n", version)
-	fmt.Printf("Поехали учиться")
+	var summa float64 = price * float64(quant)
+
+	fmt.Printf("Покупатель: %s\n", buyer)
+	fmt.Printf("Цена за 1 шт: %.2f\n", price)
+	fmt.Printf("Количество: %d\n", quant)
+	fmt.Printf("Итого к оплате: %.2f\n", summa)
 }
