@@ -1,27 +1,43 @@
 package main
 
-import (
-	"fmt"
-)
+import "fmt"
+
+type Account struct {
+	ID      int
+	Owner   string
+	Balance float64
+}
+
+func (a *Account) Deposit(amount float64) {
+	a.Balance += amount
+	fmt.Printf("баланс после пополнения: %.2f\n", a.Balance)
+}
+
+func (a *Account) Withdraw(amount float64) error {
+	if a.Balance < amount {
+		return fmt.Errorf("на счете недостаточно средств")
+	}
+
+	a.Balance -= amount
+	fmt.Printf("баланс после снятия средств: %.2f\n", a.Balance)
+	return nil
+}
 
 func main() {
-	words := []string{"apple", "banana", "apple", "orange", "banana", "apple"}
+	acc := Account{ID: 1, Owner: "Артем", Balance: 1000.00}
 
-	count := make(map[string]int)
-
-	for _, i := range words {
-        count[i]++
-
-		// count, exist := count[i]
-
-		// if !exist {
-		// 	count[i] = 1
-		// } else {
-		// 	count[i]++
-		// }
+	err := acc.Withdraw(1500.00)
+	if err != nil {
+		fmt.Printf("Ошибка: %v\n", err)
+	} else {
+		fmt.Println("Снятие прошло успешно!") // <- Добавили вывод при успехе
 	}
 
-	for word, total := range count {
-		fmt.Printf("%s: %d\n", word, total)
+	err = acc.Withdraw(500.00)
+	if err != nil {
+		fmt.Printf("Ошибка: %v\n", err)
+	} else {
+		fmt.Println("Снятие прошло успешно!") // <- Добавили вывод при успехе
 	}
+
 }
