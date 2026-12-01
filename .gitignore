@@ -8,6 +8,7 @@ go-journey
 
 #Текстовые файлы
 *.txt
+config.json
 
 # Тестовые артефакты
 *.test
