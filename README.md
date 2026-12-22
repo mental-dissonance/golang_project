@@ -110,3 +110,9 @@
 - Освоил сигнатуру обработчика `func(w http.ResponseWriter, r *http.Request)`.
 - Понял разницу между выводом в консоль (`fmt.Println`) и записью в HTTP-ответ (`fmt.Fprintln(w, ...)`).
 - Научился отдавать JSON через `json.NewEncoder(w).Encode` и проверять HTTP-метод (`r.Method`).
+
+### День 19: REST API — POST-запросы
+- Расширил HTTP-сервер поддержкой метода `POST` через `switch r.Method`.
+- Научился читать JSON из тела запроса через `json.NewDecoder(r.Body).Decode`.
+- Освоил валидацию входных данных и возврат статуса `400 Bad Request`.
+- Реализовал присвоение ID и возврат статуса `201 Created` с созданным объектом.
