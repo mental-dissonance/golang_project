@@ -90,12 +90,10 @@ func deleteTaskHandler(w http.ResponseWriter, r *http.Request) {
 
 	for i := range tasks {
 		if tasks[i].ID == id {
+			// Удаляем элемент из слайса
 			tasks = append(tasks[:i], tasks[i+1:]...)
 
-			w.Header().Set("Content-Type", "application/json")
 			w.WriteHeader(http.StatusNoContent) // 204
-
-			json.NewEncoder(w).Encode(tasks[i])
 			return
 		}
 	}
