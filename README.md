@@ -135,3 +135,9 @@
 - Настроил `http.Server` с таймаутами чтения и записи (`ReadTimeout`, `WriteTimeout`).
 - Освоил перехват сигналов ОС (`os.Interrupt`, `syscall.SIGTERM`) через `signal.NotifyContext`.
 - Реализовал изящное завершение сервера через `srv.Shutdown(shutdownCtx)` с таймаутом.
+
+### День 23: PostgreSQL и database/sql
+- Подключил драйвер `github.com/lib/pq` и настроил пул соединений `sql.Open` / `db.Ping`.
+- Переписал CRUD-обработчики на SQL-запросы (`Query`, `QueryRow`, `Exec`).
+- Освоил плейсхолдеры `$1`, `RETURNING`, обработку `sql.ErrNoRows` и `RowsAffected()`.
+- Убедился в персистентности данных после перезапуска сервера.
