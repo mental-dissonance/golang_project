@@ -129,3 +129,9 @@
 - Освоил `context.WithTimeout` и `context.WithCancel`, а также обязательный `defer cancel()`.
 - Научился проверять причину отмены через `ctx.Done()`, `ctx.Err()`, `errors.Is(err, context.DeadlineExceeded)` и `context.Canceled`.
 - Реализовал три сценария: таймаут, успешное завершение и ручная отмена.
+
+### День 22: Graceful Shutdown HTTP-сервера
+- Перешёл с `http.HandleFunc` на явный роутер `http.NewServeMux()`.
+- Настроил `http.Server` с таймаутами чтения и записи (`ReadTimeout`, `WriteTimeout`).
+- Освоил перехват сигналов ОС (`os.Interrupt`, `syscall.SIGTERM`) через `signal.NotifyContext`.
+- Реализовал изящное завершение сервера через `srv.Shutdown(shutdownCtx)` с таймаутом.
