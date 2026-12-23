@@ -141,3 +141,9 @@
 - Переписал CRUD-обработчики на SQL-запросы (`Query`, `QueryRow`, `Exec`).
 - Освоил плейсхолдеры `$1`, `RETURNING`, обработку `sql.ErrNoRows` и `RowsAffected()`.
 - Убедился в персистентности данных после перезапуска сервера.
+
+### День 24: Middleware — логирование и recover
+- Освоил паттерн middleware в `net/http` (`func(http.Handler) http.Handler`).
+- Написал `loggingMiddleware` для логирования метода, пути и времени выполнения запроса.
+- Реализовал `recoverMiddleware` с `defer recover()`, чтобы паника в обработчике не роняла сервер.
+- Научился оборачивать роутер цепочкой middleware.

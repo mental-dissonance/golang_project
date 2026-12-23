@@ -138,8 +138,6 @@ func deleteTaskHandler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	dsn := os.Getenv("DB_DSN")
 	if dsn == "" {
-		// Для обучения можно временно прописать строку прямо тут,
-		// но НЕ коммить реальный пароль в публичный репозиторий!
 		dsn = "host= port=5432 user= password= dbname= sslmode=disable"
 	}
 
