@@ -147,3 +147,9 @@
 - Написал `loggingMiddleware` для логирования метода, пути и времени выполнения запроса.
 - Реализовал `recoverMiddleware` с `defer recover()`, чтобы паника в обработчике не роняла сервер.
 - Научился оборачивать роутер цепочкой middleware.
+
+### День 25: Конфигурация (`flag` / env) и CORS-middleware
+- Вынес адрес сервера и DSN из кода в флаги командной строки (`flag.String`) и переменные окружения (`DB_DSN`).
+- Реализовал приоритет настроек: флаг → env → фатальная ошибка при отсутствии DSN.
+- Написал `corsMiddleware`, добавляющий заголовки `Access-Control-Allow-*` и отвечающий `204 No Content` на preflight `OPTIONS`.
+- Убедился в работе цепочки middleware: `logging` → `recover` → `cors` → `mux`.
